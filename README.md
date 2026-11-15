@@ -1,5 +1,71 @@
 # Project 01 — Smart Campus Route Planner
 
+Interactive campus wayfinding product: a Streamlit app that plans step-free,
+maintenance-aware routes with BFS, greedy best-first search and A*, plus the
+IEEE-format technical report (`report.pdf`).
+
+## Quick Start (fresh clone)
+
+Requires **Python 3.11+** and Git. No API keys, database or network access are
+needed; everything runs locally on the committed data.
+
+```bash
+git clone <your-repo-url> project-01-campus-route
+cd project-01-campus-route
+
+python3.11 -m venv .venv
+source .venv/bin/activate           # Linux / macOS
+# .venv\Scripts\activate.bat        # Windows: cmd
+# .venv\Scripts\Activate.ps1        # Windows: PowerShell
+
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Streamlit prints a local URL (default <http://localhost:8501>); open it in a
+browser.
+
+Verification and regeneration:
+
+```bash
+pytest tests -q                          # 10 pass, 1 expected failure (see below)
+python scripts/build_report.py           # rebuilds report.pdf from measured results
+(cd data && python test_scenarios.py)    # prints every graded scenario
+(cd data && sha256sum -c SHA256SUMS)     # verifies the committed data bytes
+```
+
+`python scripts/build_report.py` writes `report.pdf` in the repository root and
+uses only `matplotlib`, `pandas` and the search core; it needs no extra packages.
+
+### Repository layout (final)
+
+```text
+project-01-campus-route/
+├── app.py                    # interactive product (Streamlit)
+├── report.pdf                # IEEE-format technical report
+├── data/                     # 54 nodes, 75 edges, scenarios, checksums, map
+├── starter/
+│   ├── graph.py              # provided loader (unmodified)
+│   ├── student_core.py       # BFS / GBFS / A* + heuristics (implemented)
+│   ├── visuals.py            # matplotlib map and chart rendering
+│   └── app.py                # original handout skeleton (unmodified)
+├── scripts/
+│   ├── generate_campus.py    # deterministic data generator
+│   └── build_report.py       # report generator
+├── tests/                    # data-integrity sanity tests
+├── requirements.txt
+└── .gitattributes            # keeps checksummed data byte-exact across platforms
+```
+
+### Note on the sanity test failure
+
+`pytest tests` yields one failure on purpose:
+`test_student_core_stubs_raise_not_implemented` verifies that the AI core is
+*unimplemented*, which stops being true once `starter/student_core.py` is filled
+in. All data-integrity, loader and checksum tests pass.
+
+---
+
 ## 1. Problem Description
 
 Navigating a modern multi-building campus requires routing algorithms that handle real-world layout constraints, accessibility needs, and dynamic path obstructions. In this project students formulate campus navigation as a state-space graph search problem: given a weighted graph of campus locations and connections, an automated planner must find optimal or near-optimal routes between arbitrary landmarks while accommodating temporarily blocked pathways and step-free accessibility requirements.
