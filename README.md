@@ -167,3 +167,17 @@ implemented.
 - [2] P. E. Hart, N. J. Nilsson, and B. Raphael, "A formal basis for the heuristic determination of minimum cost paths," *IEEE Transactions on Systems Science and Cybernetics*, vol. 4, no. 2, pp. 100–107, Jul. 1968, doi: 10.1109/TSSC.1968.300136.
 - [3] J. Pearl, *Heuristics: Intelligent Search Strategies for Computer Problem Solving*. Reading, MA, USA: Addison-Wesley, 1984, pp. 33–72.
 
+---
+
+## 5. License
+
+Released under the MIT License — see [LICENSE](LICENSE).
+Copyright (c) 2026 Bùi Tá Minh Đăng.
+
+## 6. Continuous Integration
+
+`.github/workflows/ci.yml` runs on every push and pull request with Python 3.11. It
+lints the authored code with ruff (`E9,F` rules), verifies `data/SHA256SUMS`, and
+runs `pytest tests` with the obsolete starter guard test deselected (see the note
+in section 3.3).
+
