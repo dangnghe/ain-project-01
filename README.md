@@ -10,8 +10,8 @@ Requires **Python 3.11+** and Git. No API keys, database or network access are
 needed; everything runs locally on the committed data.
 
 ```bash
-git clone <your-repo-url> project-01-campus-route
-cd project-01-campus-route
+git clone https://github.com/<your-user>/ain-project-01.git
+cd ain-project-01
 
 python3.11 -m venv .venv
 source .venv/bin/activate           # Linux / macOS
@@ -40,7 +40,7 @@ uses only `matplotlib`, `pandas` and the search core; it needs no extra packages
 ### Repository layout (final)
 
 ```text
-project-01-campus-route/
+ain-project-01/
 ├── app.py                    # interactive product (Streamlit)
 ├── report.pdf                # IEEE-format technical report
 ├── data/                     # 54 nodes, 75 edges, scenarios, checksums, map
