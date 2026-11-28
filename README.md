@@ -10,7 +10,7 @@ Requires **Python 3.11+** and Git. No API keys, database or network access are
 needed; everything runs locally on the committed data.
 
 ```bash
-git clone https://github.com/<your-user>/ain-project-01.git
+git clone https://github.com/dangnghe/ain-project-01.git
 cd ain-project-01
 
 python3.11 -m venv .venv
@@ -36,6 +36,21 @@ python scripts/build_report.py           # rebuilds report.pdf from measured res
 
 `python scripts/build_report.py` writes `report.pdf` in the repository root and
 uses only `matplotlib`, `pandas` and the search core; it needs no extra packages.
+
+### Publishing to GitHub
+
+To publish a local copy of this repository as `dangnghe/ain-project-01`:
+
+```bash
+# option A: create the remote with the GitHub CLI, then push
+git branch -M main
+gh repo create dangnghe/ain-project-01 --public --source=. --remote=origin --push
+
+# option B: create an empty repository on github.com, then add it by hand
+git remote add origin https://github.com/dangnghe/ain-project-01.git
+git branch -M main
+git push -u origin main
+```
 
 ### Repository layout (final)
 
@@ -83,7 +98,7 @@ The project graph models a generic multi-building campus with **54 nodes** and *
 ### File Structure
 
 ```text
-project-01-campus-route/
+ain-project-01/
 ├── data/
 │   ├── nodes.csv          # Node coordinates (x, y, floor), building names, type
 │   ├── edges.csv          # Connectivity, distance (m), travel time (s), stairs, accessible flag

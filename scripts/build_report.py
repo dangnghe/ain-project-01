@@ -467,9 +467,9 @@ paper = Paper(ROOT / "report.pdf")
 
 paper.title_block(
     "Constraint-Aware Campus Wayfinding: An Interactive Implementation and Evaluation of BFS, Greedy Best-First, and A{*} Search".replace("{*}", "*"),
-    "Author Name",
+    "Bùi Tá Minh Đăng",
     "Department of Information Technology\nHanoi University, Hanoi, Vietnam",
-    "author@example.com",
+    "dangulti12@gmail.com",
 )
 
 paper.wide_paragraph(
